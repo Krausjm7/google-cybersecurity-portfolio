@@ -141,13 +141,51 @@ I evaluated the incident and network security controls across TCP/IP, UDP, and I
 
 ### 4. Using Linux Commands to Manage File Permissions
 
-* **Project Title:** Linux File System Authorization & Permission Management
-* **Project Introduction:** Two to three sentences stating the access control issue solved, the file/directory structure modified, and the security outcome achieved.
-* **Methodology & Execution:** Name and describe the command-line utilities used (`chmod`, `chown`, `ls -la`) and permission evaluation criteria (read, write, execute for user/group/other).
-* **Conclusion:** Best practices for Principle of Least Privilege (PoLP) and planned automated access control scripts.
+#### 4.1 Project
+I am responsible for managing file system authorization for an organization's research team in the `/home/researcher2/projects` directory. Using Linux commands, I examined existing file and directory permissions including hidden archived files to identify unauthorized access and policy violations. I then used `chmod` to modify permissions and enforce the principle of least privilege so only authorized users and groups have appropriate read, write, or execute access.
+
+#### 4.2 Permissions Audit
+To inspect the permissions assigned to all files and subdirectories inside `/home/researcher2/projects`, including hidden files, I navigated to the directory and executed `ls -la`:
+- **`ls`**: Lists the contents of the current working directory.
+- **`-l`**: Displays output in long listing format, including the 10-character permissions string, link count, owner, group, file size, timestamp, and file or directory name.
+- **`-a`**: Displays all files and directories, including hidden entries that start with a period (`.`).
+
+**Initial Permissions in `/home/researcher2/projects`:**
+
+| Item Name | Type | 10-Character String | User / Group / Other Access |
+| :--- | :--- | :--- | :--- |
+| `drafts` | Directory | `drwx--x---` | User: rwx \| Group: x \| Other: none |
+| `project_k.txt` | Regular File | `-rw-rw-rw-` | User: rw \| Group: rw \| Other: rw |
+| `project_m.txt` | Regular File | `-rw-r-----` | User: rw \| Group: r \| Other: none |
+| `project_r.txt` | Regular File | `-rw-rw-r--` | User: rw \| Group: rw \| Other: r |
+| `project_t.txt` | Regular File | `-rw-rw-r--` | User: rw \| Group: rw \| Other: r |
+| `.project_x.txt` | Hidden File | `-rw--w----` | User: rw \| Group: w \| Other: none |
+
+The 10-character permissions string identifies whether an item is a file or directory and specifies read (`r`), write (`w`), and execute (`x`) permissions for the user (owner), group, and others. 
+
+Using `-rw-rw-rw-` (from `project_k.txt`) as an example:
+- **1st character (`-`)**: Indicates the file type. A hyphen (`-`) represents a regular file, whereas `d` represents a directory. Here, `-` shows `project_k.txt` is a regular file.
+- **2nd–4th characters (`rw-`)**: Represents user (owner) permissions. The owner (`researcher2`) has read (`r`) and write (`w`) permissions, and no execute (`-`) permission.
+- **5th–7th characters (`rw-`)**: Represents group permissions. Members of the assigned group have read (`r`) and write (`w`) permissions, and no execute (`-`) permission.
+- **8th–10th characters (`rw-`)**: Represents other permissions (all other users on the system). Currently, others have read (`r`) and write (`w`) permissions, violating organizational policy.
+
+#### 4.3 Permission Remediations & Least-Privilege Updates
+1. **Remove Write Access for Others (`project_k.txt`):** Because the organization does not allow others to have write access to any files, `project_k.txt` (`-rw-rw-rw-`) required modification using `chmod o-w project_k.txt`. `chmod` modifies file mode bits, and `o-w` targets others (`o`) and subtracts (`-`) write (`w`) permission while preserving user and group permissions—updating the string to `-rw-rw-r--` so others can no longer modify the file.
+2. **Lock Down Archived Hidden File (`.project_x.txt`):** The research team archived `.project_x.txt` as a hidden file, which initially had `-rw--w----` permissions (user: read/write; group: write; others: none). To ensure nobody has write permissions while allowing only the user and group to read the file, I ran `chmod u-w,g-wx,g+r .project_x.txt` (`u-w` removes user write permission, `g-wx` removes group write and execute permissions, and `g+r` grants group read permission), resulting in `-r--r-----`.
+3. **Restrict Directory Access (`drafts`):** All files and directories in `/home/researcher2/projects` belong to `researcher2`, and policy requires that only `researcher2` be allowed to access the `drafts` directory and its contents. Because `drafts` initially had `drwx--x---` permissions (granting the group execute access to enter the directory), I ran `chmod g-x drafts` (`g-x` removes execute permission from the group), updating the string to `drwx------` so only `researcher2` can read, write, or access `drafts`.
+
+#### 4.4 Conclusion & Summary
+In this activity, I audited and hardened file system authorization in `/home/researcher2/projects` to protect the research team's data and enforce least-privilege access controls. Using `ls -la` to inspect visible and hidden items alongside their 10-character permission strings, I identified unauthorized permissions and used `chmod` to remove write access for others on `project_k.txt`, restrict the hidden archived file `.project_x.txt` to read-only access for the owner and group, and lock down the `drafts` directory so only `researcher2` can access it. These updates prevent unauthorized users from viewing or modifying sensitive research files.
 
 <p align="center">
-  <img src="assets/images/linux_permissions_terminal.png" alt="Linux Permissions Verification" width="700"/>
+  <a href="assets/documents/Lab%204%20-%20Using%20Linux%20Commands%20to%20Manage%20File%20Permissions.pdf">
+    <img src="assets/images/Lab%204%20Using%20Linux%20Commands%20to%20Manage%20File%20Permissions.png" alt="Lab 4 - Using Linux Commands to Manage File Permissions Preview" width="300"/>
+  </a>
+</p>
+
+<p align="center">
+  <sub>📄 <em><a href="assets/documents/Lab%204%20-%20Using%20Linux%20Commands%20to%20Manage%20File%20Permissions.pdf">Full Linux File Permissions Report (PDF)</a></em> 📄</sub><br />
+  <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
 </p>
 
 ---
