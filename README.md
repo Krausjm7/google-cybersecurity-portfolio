@@ -9,7 +9,7 @@ Welcome to my Cybersecurity Portfolio! This repository documents my hands on pro
 2. [Conducting a Security Audit (Lab 2)](#2-conducting-a-security-audit)
 3. [Security Incident Evaluation using NIST Cybersecurity Framework (CSF) (Lab 3)](#3-security-incident-evaluation-using-nist-cybersecurity-framework-csf)
 4. [Using Linux Commands to Manage File Permissions (Lab 4)](#4-using-linux-commands-to-manage-file-permissions)
-5. [Applying Filters to SQL Queries](#5-applying-filters-to-sql-queries)
+5. [Investigating Security Activities using SQL (Lab 5)](#5-investigating-security-activities-using-sql)
 6. [Identifying Vulnerabilities for a Small Business](#6-identifying-vulnerabilities-for-a-small-business)
 7. [Documenting Incidents with an Incident Handler’s Journal](#7-documenting-incidents-with-an-incident-handlers-journal)
 8. [Importing and Parsing a Text File in Python](#8-importing-and-parsing-a-text-file-in-python)
@@ -190,15 +190,74 @@ In this activity, I audited and hardened file system authorization in `/home/res
 
 ---
 
-### 5. Applying Filters to SQL Queries
+### 5. Investigating Security Activities using SQL
 
-* **Project Title:** Security Log Analysis via SQL Filtering
-* **Project Introduction:** Two to three sentences stating the database investigative problem, the log dataset queried, and the filter results isolating suspicious activity.
-* **Methodology & Querying:** Describe the relational database structure, SQL operators (`WHERE`, `AND`, `OR`, `LIKE`), and metrics used to filter unauthorized login attempts or system events.
-* **Conclusion:** Recommendations for automated threat query templates and future database auditing enhancements.
+#### 5.1 Project
+I investigated potential security incidents involving unauthorized login attempts and employee workstations requiring security updates. Using SQL filtering clauses (`WHERE`), comparison operators, pattern matching (`LIKE` with `%`), and logical operators (`AND`, `OR`, and `NOT`), I queried the `log_in_attempts` and `employees` tables to isolate suspicious authentication activity by time, date, and geographic origin while identifying specific employee machines needing patches.
+
+#### 5.2 Filtering Logic & Key SQL Constructs
+To filter records accurately across both tables without missing edge cases or inconsistent formatting, I applied targeted SQL filtering techniques:
+- **`WHERE` & Comparison Operators (`>`)**: Restricts returned rows to records meeting specific criteria, such as `login_time > '18:00'` to isolate login attempts occurring after 6:00 PM (18:00 in 24-hour time).
+- **Pattern Matching (`LIKE` with `%`)**: Matches partial text strings where `%` represents zero, one, or multiple characters—useful when values include room numbers (such as `East-170` and `East-320`) or inconsistent naming (such as both `MEX` and `MEXICO`).
+- **Logical `AND` Operator**: Requires all connected conditions to evaluate to true simultaneously so records match every filter criterion.
+- **Logical `OR` Operator**: Returns records that satisfy at least one of the connected conditions, capturing multiple dates or departments in a single query.
+- **Logical `NOT` Operator**: Negates a condition or `LIKE` pattern to exclude specific values, countries, or departments from the results.
+
+#### 5.3 Authentication & Workstation Queries
+1. **After-Hours Failed Login Attempts (`log_in_attempts`):** To investigate potential unauthorized access outside business hours, I ran:
+   ```sql
+   SELECT *
+   FROM log_in_attempts
+   WHERE login_time > '18:00' AND success = 0;
+login_time > '18:00' filters for logins after 18:00, success = 0 (or FALSE) filters for failed login attempts, and AND ensures both conditions hold at the same time.
+
+2. Login Attempts on Specific Dates (log_in_attempts): To examine a suspicious event on 2022-05-09 along with the prior day (2022-05-08), I ran:
+   ```sql
+   SELECT *
+   FROM log_in_attempts
+   WHERE login_date = '2022-05-09' OR login_date = '2022-05-08';
+Each equality condition checks login_date for one of the target dates, and OR returns records matching either date across the two-day window.
+
+3. Login Attempts Outside of Mexico (log_in_attempts): Because the suspicious activity did not originate in Mexico—where country values appear as both MEX and MEXICO, I ran:
+   ```sql
+    SELECT *
+    FROM log_in_attempts
+    WHERE NOT country LIKE 'MEX%';
+LIKE 'MEX%' matches entries starting with MEX (including MEX and MEXICO), and NOT excludes those rows so only login attempts outside Mexico are returned.
+
+4. Marketing Employees in the East Building (employees): To identify Marketing workstations in East-building offices (such as East-170 and East-320) for security updates, I ran:
+   ```sql
+    SELECT *
+    FROM employees
+    WHERE department = 'Marketing' AND office LIKE 'East%';
+department = 'Marketing' selects Marketing staff, office LIKE 'East%' matches any office starting with East, and AND returns only employees meeting both criteria.
+
+5. Finance or Sales Employees (employees): To gather machine details for a security update targeting Finance and Sales personnel, I ran:
+   ```sql
+    SELECT *
+    FROM employees
+    WHERE department = 'Finance' OR department = 'Sales';
+OR combines the two department filters so employees belonging to either Finance or Sales are included.
+
+6. Employees Not in IT (employees): Because the Information Technology department already received the update while other departments still needed it, I ran:
+   ```sql
+    SELECT *
+    FROM employees
+    WHERE NOT department = 'Information Technology';
+NOT negates department = 'Information Technology', returning employees from every other department who still require the update.
+
+5.4 Conclusion & Summary
+I used SQL (WHERE, >, LIKE with %, AND, OR, and NOT) across log_in_attempts and employees to support incident investigation and workstation patch management. I narrowed login records by time, date, and region while isolating specific employee groups for updates to support SecOps.
 
 <p align="center">
-  <img src="assets/images/sql_queries_output.png" alt="SQL Query Results" width="700"/>
+  <a href="assets/documents/Lab%205_Investigating_Security_Activities_using_SQL.pdf">
+    <img src="assets/images/Lab%205_Investigating_Security_Activities_using_SQL.png" alt="Lab 5_Investigating_Security_Activities_using_SQL Preview" width="300"/>
+  </a>
+</p>
+
+<p align="center">
+  <sub>📄 <em><a href="assets/documents/Lab%205_Investigating_Security_Activities_using_SQL.pdf">Full SQL Security Investigation Report (PDF)</a></em> 📄</sub><br />
+  <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
 </p>
 
 ---
