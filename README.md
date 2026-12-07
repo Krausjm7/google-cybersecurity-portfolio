@@ -293,7 +293,7 @@ To evaluate threats systematically and prioritize controls for leadership, I app
 and trust (`3`) reinforcing the need to close public access, apply least privilege on database accounts, and enforce parameterized queries alongside defense in depth.
 
 #### 6.4 Conclusion & Summary
-Using **NIST SP 800-30 Rev. 1**, I assessed access control vulnerabilities on an internet-exposed MySQL server and prioritized remediation steps including IP allow-listing/VPN restrictions, RBAC, MFA, AAA auditing, modern TLS encryption, and regular backups to safeguard confidentiality, integrity, and availability for e-Commerce operations.
+Using **NIST SP 800-30 Rev. 1**, I assessed access control vulnerabilities on an internet exposed MySQL server and prioritized remediation steps including IP allow listing/VPN restrictions, RBAC, MFA, AAA auditing, modern TLS encryption, and regular backups to safeguard confidentiality, integrity, and availability for e-Commerce operations.
 
 <p align="center">
   <a href="assets/documents/Lab%206%20-%20Vulnerability%20Assessment%20Report%20for%20eCommerce%20Business.pdf">
