@@ -10,7 +10,7 @@ Welcome to my Cybersecurity Portfolio! This repository documents my hands on pro
 3. [Security Incident Evaluation using NIST Cybersecurity Framework (CSF) (Lab 3)](#3-security-incident-evaluation-using-nist-cybersecurity-framework-csf)
 4. [Using Linux Commands to Manage File Permissions (Lab 4)](#4-using-linux-commands-to-manage-file-permissions)
 5. [Investigating Security Activities using SQL (Lab 5)](#5-investigating-security-activities-using-sql)
-6. [Identifying Vulnerabilities for a Small Business](#6-identifying-vulnerabilities-for-a-small-business)
+6. [Vulnerability Assessment Report for eCommerce Business](#6-vulnerability-assessment-report-for-ecommerce-business)
 7. [Documenting Incidents with an Incident Handler’s Journal](#7-documenting-incidents-with-an-incident-handlers-journal)
 8. [Importing and Parsing a Text File in Python](#8-importing-and-parsing-a-text-file-in-python)
 
@@ -262,15 +262,47 @@ I used SQL (WHERE, >, LIKE with %, AND, OR, and NOT) across log_in_attempts and 
 
 ---
 
-### 6. Identifying Vulnerabilities for a Small Business
+### 6. Vulnerability Assessment Report for eCommerce Business
 
-* **Project Title:** Small Business Threat Profile & Vulnerability Assessment
-* **Project Introduction:** Two to three sentences stating the operational context, business assets/data at risk, and vulnerability assessment findings.
-* **Modeling and Evaluation:** Name and describe threat modeling techniques (e.g., STRIDE), vulnerability scoring, and asset criticality evaluations used.
-* **Conclusion:** Prioritized security recommendations tailored to small business resources and long-term risk management steps.
+#### 6.1 Project
+I conducted a qualitative vulnerability assessment for an e-commerce organization whose remote MySQL database server had remained publicly accessible since the company's launch three years prior. I used **NIST SP 800-30 Rev. 1** to evaluate the system's attack surface and access control gaps, scored potential threat sources and events by likelihood and business severity, and outlined an actionable remediation and mitigation strategy to protect customer records and daily e-commerce operations.
+
+#### 6.2 Risk Assessment Methodology & Core Security Principles
+To evaluate threats systematically and prioritize controls for leadership, I applied structured risk analysis and access control frameworks:
+- **NIST SP 800-30 Rev. 1 Risk Scoring (`Likelihood × Severity = Risk`)**: Evaluates qualitative threat likelihood (`1–3`) and operational impact severity (`1–3`) to produce an overall risk score (`1–9`), where `1 = Low`, `2 = Moderate`, and `3 = High`.
+- **Principle of Least Privilege**: Restricts user permissions and network exposure strictly to what is required for legitimate business roles, eliminating unnecessary public access.
+- **Defense in Depth**: Layers network, identity, and encryption controls so a single failure does not expose sensitive database assets.
+- **Authentication, Authorization, and Accounting (AAA) & Multi-factor Authentication (MFA)**: Verifies user identities with multi-factor authentication, enforces role based access controls (RBAC), and logs database activity for accountability.
+
+#### 6.3 Evaluated Threat Scenarios & Risk Matrix
+1. **External Data Exfiltration (`Outsider: Hacker / APT` — Risk Score: 9 / High):**
+   - **Threat Event:** Obtain sensitive information via exfiltration.
+   - **Scoring Breakdown:** Likelihood = `3` (High), Severity = `3` (High) → **Overall Risk = `9`**. Because the MySQL server has been open to the public internet for three years, external threat actors are highly likely to discover and exfiltrate sensitive customer and prospect records, severely damaging customer trust, company reputation, and compliance.
+
+2. **Unauthorized Data Modification or Deletion (`Standard User: Employee / Customer` — Risk Score: 6 / Moderate-High):**
+   - **Threat Event:** Alter or delete critical information.
+   - **Scoring Breakdown:** Likelihood = `2` (Moderate), Severity = `3` (High) → **Overall Risk = `6`**. Overly broad access privileges allow internal users or external customers to accidentally or intentionally corrupt core business records, stalling sales outreach and order fulfillment.
+
+3. **Service Disruption (`Group: Competitor` — Risk Score: 4 / Moderate):**
+   - **Threat Event:** Conduct Denial of Service (DoS) attacks.
+   - **Scoring Breakdown:** Likelihood = `2` (Moderate), Severity = `2` (Moderate) → **Overall Risk = `4`**. Automated traffic floods directed at an exposed database endpoint can overwhelm CPU and network capacity, disrupting access for globally distributed remote staff.
+
+4. **Database Exploitation via SQL Injection (`Outsider: Hacker` — Risk Score: 6 / Moderate-High):**
+   - **Threat Event:** Exploit unvalidated or improperly sanitized inputs of identifiable information on a the publicly exposed MySQL database interface to manipulate queries and read, alter, or exfiltrate customer and prospect data.
+   - **Scoring Breakdown:** Likelihood = `2` (Moderate), Severity = `3` (High) → **Overall Risk = `6`**. Because the MySQL server has been exposed to the public internet for three years, automated injection scanning against an accessible database endpoint is somewhat likely (`2`), while unauthorized data extraction or modification of customer records would severely impact business operations and trust (`3`)—reinforcing the need to close public access, apply least privilege on database accounts, and enforce parameterized queries alongside defense in depth.
+
+#### 6.4 Conclusion & Summary
+Using **NIST SP 800-30 Rev. 1**, I assessed access control vulnerabilities on an internet-exposed MySQL server and prioritized remediation steps including IP allow-listing/VPN restrictions, RBAC, MFA, AAA auditing, modern TLS encryption, and regular backups to safeguard confidentiality, integrity, and availability for e-Commerce operations.
 
 <p align="center">
-  <img src="assets/images/vulnerability_assessment.png" alt="Vulnerability Assessment Table" width="700"/>
+  <a href="assets/documents/Lab%206%20-%20Vulnerability%20Assessment%20Report%20for%20eCommerce%20Business.pdf">
+    <img src="assets/images/Lab%206%20-%20Vulnerability%20Assessment%20Report%20for%20eCommerce%20Business.png" alt="Lab 6 - Vulnerability Assessment Report for eCommerce Business Preview" width="300"/>
+  </a>
+</p>
+
+<p align="center">
+  <sub>📄 <em><a href="assets/documents/Lab%206%20-%20Vulnerability%20Assessment%20Report%20for%20eCommerce%20Business.pdf">Lab 6 - Vulnerability Assessment Report for eCommerce Business (PDF)</a></em> 📄</sub><br />
+  <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
 </p>
 
 ---
