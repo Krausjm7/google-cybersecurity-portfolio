@@ -289,7 +289,8 @@ To evaluate threats systematically and prioritize controls for leadership, I app
 
 4. **Database Exploitation via SQL Injection (`Outsider: Hacker` — Risk Score: 6 / Moderate-High):**
    - **Threat Event:** Exploit unvalidated or improperly sanitized inputs of identifiable information on a the publicly exposed MySQL database interface to manipulate queries and read, alter, or exfiltrate customer and prospect data.
-   - **Scoring Breakdown:** Likelihood = `2` (Moderate), Severity = `3` (High) → **Overall Risk = `6`**. Because the MySQL server has been exposed to the public internet for three years, automated injection scanning against an accessible database endpoint is somewhat likely (`2`), while unauthorized data extraction or modification of customer records would severely impact business operations and trust (`3`)—reinforcing the need to close public access, apply least privilege on database accounts, and enforce parameterized queries alongside defense in depth.
+   - **Scoring Breakdown:** Likelihood = `2` (Moderate), Severity = `3` (High) → **Overall Risk = `6`**. Because the MySQL server has been exposed to the public internet for three years, automated injection scanning against an accessible database endpoint is somewhat likely (`2`), while unauthorized data extraction or modification of customer records would severely impact business operations
+and trust (`3`) reinforcing the need to close public access, apply least privilege on database accounts, and enforce parameterized queries alongside defense in depth.
 
 #### 6.4 Conclusion & Summary
 Using **NIST SP 800-30 Rev. 1**, I assessed access control vulnerabilities on an internet-exposed MySQL server and prioritized remediation steps including IP allow-listing/VPN restrictions, RBAC, MFA, AAA auditing, modern TLS encryption, and regular backups to safeguard confidentiality, integrity, and availability for e-Commerce operations.
