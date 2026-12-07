@@ -18,7 +18,7 @@ Welcome to my Cybersecurity Portfolio! This repository documents my hands on pro
 
 ### 1. Professional Statement
 
-Driven by my passion for digital innovation and software systems engineering, I am completing the Google Cybersecurity Professional Certificate to bridge the gap between complex engineering software systems and secure operational design. Building on my background in technical program management, R&D engineering, and software development, I am excited to learn and master the core security methodologies including applying the NIST Cybersecurity Framework, building SecOps integrated software architectures, auditing network architectures, managing access controls in Linux, and leveraging SQL and Python for threat investigations. I am also completing this to prepare for the CompTIA Security+ certification exam.
+I am passionate for making high impacts through digital innovation and software systems engineering. Completing this Google Cybersecurity Professional Certificate will enable me to bridge the gap between engineering software systems and SecDevOps design. Building on my background in technical program management, R&D engineering, and software development, I am upskilling on core security methodologies including applying the NIST Cybersecurity Framework, building SecOps integrated software architectures, auditing network architectures, managing access controls in Linux, and leveraging SQL and Python for threat investigations. I am also completing this to prepare for the CompTIA Security+ certification exam.
 
 <p align="center">
   <span style="pointer-events: none;">
