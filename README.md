@@ -10,7 +10,7 @@ Welcome to my Cybersecurity Portfolio! This repository documents my hands on pro
 3. [Security Incident Evaluation using NIST Cybersecurity Framework (CSF) (Lab 3)](#3-security-incident-evaluation-using-nist-cybersecurity-framework-csf)
 4. [Using Linux Commands to Manage File Permissions (Lab 4)](#4-using-linux-commands-to-manage-file-permissions)
 5. [Investigating Security Activities using SQL (Lab 5)](#5-investigating-security-activities-using-sql)
-6. [Vulnerability Assessment Report for eCommerce Business](#6-vulnerability-assessment-report-for-ecommerce-business)
+6. [Vulnerability Assessment Report for eCommerce Business (Lab 6)](#6-vulnerability-assessment-report-for-ecommerce-business)
 7. [Documenting Incidents with an Incident Handler’s Journal](#7-documenting-incidents-with-an-incident-handlers-journal)
 8. [Importing and Parsing a Text File in Python](#8-importing-and-parsing-a-text-file-in-python)
 
