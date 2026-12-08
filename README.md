@@ -11,7 +11,7 @@ Welcome to my Cybersecurity Portfolio! This repository documents my hands on pro
 4. [Using Linux Commands to Manage File Permissions (Lab 4)](#4-using-linux-commands-to-manage-file-permissions)
 5. [Investigating Security Activities using SQL (Lab 5)](#5-investigating-security-activities-using-sql)
 6. [Vulnerability Assessment Report for eCommerce Business (Lab 6)](#6-vulnerability-assessment-report-for-ecommerce-business)
-7. [Documenting Incidents with an Incident Handler’s Journal](#7-documenting-incidents-with-an-incident-handlers-journal)
+7. [Incident Handler's Journal Report for Small Business Incident (Lab 7)](#7-incident-handlers-journal-report-for-small-business-incident)
 8. [Importing and Parsing a Text File in Python](#8-importing-and-parsing-a-text-file-in-python)
 
 ---
@@ -308,15 +308,46 @@ Using **NIST SP 800-30 Rev. 1**, I assessed access control vulnerabilities on an
 
 ---
 
-### 7. Documenting Incidents with an Incident Handler’s Journal
+### 7. Incident Handler's Journal Report for Small Business Incident
 
-* **Project Title:** Incident Response Handler's Log & Event Timeline
-* **Project Introduction:** Two to three sentences stating the security incident scenario analyzed, event log data processed, and response tracking results.
-* **Methodology & Incident Lifecycle:** Describe the incident response phases applied (NIST SP 800-61), log categorization methods, and severity metrics.
-* **Conclusion:** Root cause analysis findings, post-incident recommendations, and future playbook updates.
+#### 7.1 Project
+I documented and analyzed a ransomware security incident impacting a small U.S. primary-care health clinic where targeted phishing emails led to encrypted patient medical records and a complete shutdown of business operations. Using an **Incident Handler's Journal** and the **5 W's** investigative framework, I established an accurate baseline of the attack vector, timeline, operational impact, and immediate containment and recovery considerations.
+
+#### 7.2 Incident Documentation Methodology & Core Security Principles
+I applied structured incident response documentation and security principles:
+- **The 5 W's Investigative Framework (`Who`, `What`, `When`, `Where`, `Why`)**: Captures essential incident facts systematically at the outset of an investigation to establish scope, attribution, attack vectors, and operational impact.
+- **Incident Handler's Journal**: Maintains a chronological record of findings, investigative tools used, and analyst reflections to support escalation, post-incident review, and compliance reporting.
+- **Defense in Depth & Email Security Controls**: Layers email attachment sandboxing, endpoint detection and response (EDR), and network segmentation to block malicious payloads before execution and limit lateral spread.
+- **Availability & Backup Resilience**: Evaluates offline, immutable backups and HIPAA breach notification requirements (assessing potential data exfiltration alongside encryption) to restore operations without paying ransom demands.
+
+#### 7.3 Incident Analysis (The 5 W's)
+1. **Who Caused the Incident (`Threat Actor & Initial Vector`):**
+   - **Details:** An organized group of unethical hackers known for targeting healthcare and transportation organizations initiated the attack by sending targeted phishing emails to clinic staff. Employees inadvertently triggered the compromise by downloading a malicious attachment from those emails.
+
+2. **What Happened (`Ransomware Deployment & Impact`):**
+   - **Details:** Threat actors gained initial network access via the malicious email attachment and deployed ransomware across the clinic's systems. The malware encrypted critical files including patient medical records displayed a ransom note demanding a large payment for the decryption key, and forced the clinic to shut down operations.
+
+3. **When the Incident Occurred (`Timeline`):**
+   - **Details:** The security incident occurred on a Tuesday morning at approximately 9:00 a.m., when multiple employees reported losing access to their workstations, software, and critical files.
+
+4. **Where the Incident Happened (`Affected Environment`):**
+   - **Details:** The incident took place across the internal computer network and employee workstations of a small U.S. health care clinic specializing in primary-care services.
+
+5. **Why the Incident Happened (`Motivation & Control Gaps`):**
+   - **Details:** The attackers executed the attack for financial gain by extorting the clinic for a ransom payment in exchange for restoring access to encrypted patient data. The intrusion succeeded because employees downloaded a malicious phishing attachment without email filtering, sandboxing, or endpoint safeguards blocking the payload.
+
+#### 7.4 Conclusion & Summary
+Using an **Incident Handler's Journal** and the **5 W's** framework, I documented a Tuesday 9:00 a.m. phishing driven ransomware attack on a small U.S. primary-care clinic and identified key follow up priorities including verifying whether patient records were exfiltrated for HIPAA breach reporting, confirming offline backup recovery options, and implementing email sandboxing, EDR, network segmentation, and phishing awareness training.
 
 <p align="center">
-  <img src="assets/images/incident_journal_entry.png" alt="Incident Handler Journal Entry" width="700"/>
+  <a href="assets/documents/Lab%207%20-%20Incident%20Handler's%20Journal%20Report%20for%20Small%20Business%20Incident.pdf">
+    <img src="assets/images/Lab%207%20-%20Incident%20Handler's%20Journal%20Report%20for%20Small%20Business%20Incident.png" alt="Lab 7 - Incident Handler's Journal Report for Small Business Incident Preview" width="300"/>
+  </a>
+</p>
+
+<p align="center">
+  <sub>📄 <em><a href="assets/documents/Lab%207%20-%20Incident%20Handler's%20Journal%20Report%20for%20Small%20Business%20Incident.pdf">Lab 7 - Incident Handler's Journal Report for Small Business Incident (PDF)</a></em> 📄</sub><br />
+  <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
 </p>
 
 ---
