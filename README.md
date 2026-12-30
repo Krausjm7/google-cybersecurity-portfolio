@@ -363,24 +363,24 @@ Manual allow list reviews in healthcare environments are slow and error prone wh
 Uses `with open(..., "r")` and `open(..., "w")` for safe file I/O, `.read()` to load file text, `.split()` and `.splitlines()` for list conversion and header aware line counting, `for` loops with `in` membership checks and `.remove()` for conditional revocation, `"\n".join()` for serialization, and wrapping it into a function `update_and_verify_allow_list()` Evaluation metrics track `original_ip_count`, `removed_ips`, `updated_ip_count`, and remaining revoked matches on disk.
 
 <p align="center">
-  <a href="lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">
-    <img src="code.png" alt="Lab 8 - Importing and Parsing a Text File in Python Preview" width="300"/>
+  <a href="assets/documents/lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">
+    <img src="assets/images/code.png" alt="Lab 8 - Importing and Parsing a Text File in Python Preview" width="300"/>
   </a>
 </p>
 
 <p align="center">
-  <sub>📓 <em><a href="lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">Lab 8 - Importing and Parsing a Text File in Python (Notebook)</a></em> 📓</sub><br />
+  <sub>📓 <em><a href="assets/documents/lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">Lab 8 - Importing and Parsing a Text File in Python (Notebook)</a></em> 📓</sub><br />
   <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
 </p>
 
 <p align="center">
-  <a href="allow_list.txt">
-    <img src="allow_list.png" alt="Lab 8 - Allow List Preview" width="300"/>
+  <a href="assets/documents/lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">
+    <img src="assets/documents/allow_list.png" alt="Lab 8 - Allow List Preview" width="300"/>
   </a>
 </p>
 
 <p align="center">
-  <sub>📄 <em><a href="allow_list.txt">Lab 8 - Allow List (TXT)</a></em> 📄</sub><br />
+  <sub>📓 <em><a href="assets/documents/lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">Lab 8 - Importing and Parsing a Text File in Python (Notebook)</a></em> 📓</sub><br />
   <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
 </p>
 
