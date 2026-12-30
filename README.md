@@ -364,12 +364,12 @@ Uses `with open(..., "r")` and `open(..., "w")` for safe file I/O, `.read()` to 
 
 <p align="center">
   <a href="assets/documents/lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">
-    <img src="assets/images/code.png" alt="Lab 8 - Importing and Parsing a Text File in Python Preview" width="300"/>
+    <img src="assets/documents/code.png" alt="Lab 8 - Importing and Parsing a Text File in Python Preview" width="300"/>
   </a>
 </p>
 
 <p align="center">
-  <sub>📓 <em><a href="assets/documents/lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">Lab 8 - Importing and Parsing a Text File in Python (Notebook)</a></em> 📓</sub><br />
+  <sub>📓 <em><a href="assets/documents/lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">Lab 8 - Creating an Algorithm for Importing and Parsing a Text File in Python (Notebook)</a></em> 📓</sub><br />
   <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
 </p>
 
@@ -380,7 +380,7 @@ Uses `with open(..., "r")` and `open(..., "w")` for safe file I/O, `.read()` to 
 </p>
 
 <p align="center">
-  <sub>📓 <em><a href="assets/documents/lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">Lab 8 - Importing and Parsing a Text File in Python (Notebook)</a></em> 📓</sub><br />
+  <sub>📓 <em><a href="assets/documents/allow_list.txt">Lab 8 - Allow List of IP Addresses for Algorithm</a></em> 📓</sub><br />
   <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
 </p>
 
