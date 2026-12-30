@@ -12,7 +12,7 @@ Welcome to my Cybersecurity Portfolio! This repository documents my hands on pro
 5. [Investigating Security Activities using SQL (Lab 5)](#5-investigating-security-activities-using-sql)
 6. [Vulnerability Assessment Report for eCommerce Business (Lab 6)](#6-vulnerability-assessment-report-for-ecommerce-business)
 7. [Incident Handler's Journal Report for Small Business Incident (Lab 7)](#7-incident-handlers-journal-report-for-small-business-incident)
-8. [Importing and Parsing a Text File in Python](#8-importing-and-parsing-a-text-file-in-python)
+8. [Algorithm for Importing and Parsing a Text File in Python (Lab 8)](#8-creating-an-algorithm-for-importing-and-parsing-a-text-file-in-python)
 
 ---
 
@@ -352,13 +352,36 @@ Using an **Incident Handler's Journal** and the **5 W's** framework, I documente
 
 ---
 
-### 8. Importing and Parsing a Text File in Python
+### 8. Creating an Algorithm for Importing and Parsing a Text File in Python
+#### 8.1 Project
+Automated Security Log Parsing Algorithm in Python
 
-* **Project Title:** Automated Security Log Parsing Algorithm in Python
-* **Project Introduction:** Two to three sentences stating the manual file auditing bottleneck solved, the log/allow-list data parsed, and the automation output.
-* **Methodology & Code Logic:** Name and describe the Python methods/functions used (`open()`, `.read()`, `.split()`), conditional logic, and string parsing evaluation metrics.
-* **Conclusion:** Time saved through automation and planned features for real-time alert integration.
+#### 8.2 Summary
+Manual allow list reviews in healthcare environments are slow and error prone when revoking unauthorized IP addresses across changing access records. This project parses `allow_list.txt` containing the `ip_address` header and allowed IP entries against a revocation batch to automate updates and verify disk state. The algorithm outputs updated allow list contents, original/removed/updated IP counts, and a post write disk assertion confirming zero revoked addresses remain.
+
+#### 8.3 Methodology & Code Logic:
+Uses `with open(..., "r")` and `open(..., "w")` for safe file I/O, `.read()` to load file text, `.split()` and `.splitlines()` for list conversion and header aware line counting, `for` loops with `in` membership checks and `.remove()` for conditional revocation, `"\n".join()` for serialization, and wrapping it into a function `update_and_verify_allow_list()` Evaluation metrics track `original_ip_count`, `removed_ips`, `updated_ip_count`, and remaining revoked matches on disk.
 
 <p align="center">
-  <img src="assets/images/python_parser_output.png" alt="Python Script Execution" width="700"/>
+  <a href="lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">
+    <img src="code.png" alt="Lab 8 - Importing and Parsing a Text File in Python Preview" width="300"/>
+  </a>
 </p>
+
+<p align="center">
+  <sub>📓 <em><a href="lab-08-importing-and-parsing-a-text-file-in-python_update_allow_list_algorithm.ipynb">Lab 8 - Importing and Parsing a Text File in Python (Notebook)</a></em> 📓</sub><br />
+  <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
+</p>
+
+<p align="center">
+  <a href="allow_list.txt">
+    <img src="allow_list.png" alt="Lab 8 - Allow List Preview" width="300"/>
+  </a>
+</p>
+
+<p align="center">
+  <sub>📄 <em><a href="allow_list.txt">Lab 8 - Allow List (TXT)</a></em> 📄</sub><br />
+  <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
+</p>
+
+---
