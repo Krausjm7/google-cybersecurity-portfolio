@@ -398,9 +398,16 @@ GridOuros is an educational cybersecurity triage application (using synthetic te
 - **Grid & Cyber Frameworks:** Maps attack paths across the Purdue Model, aligns findings to MITRE ATT&CK for ICS, incorporates ICC/ANSI/IEEE voltage and equipment standards, and renders an interactive one-line GridSys schematic and substation voltage plot.
 - **OT-Safe Response & Hardening:** Separates OT-safe containment steps (e.g., physical Local/Manual bypass first during lockouts) from unsafe actions, runs logs through a local PII/Secrets Redaction guardrail over HTTPS/TLS, and writes metadata-only JSON audit logs.
 
-<a href="https://gridouros-it-operational-technology-ot-volt-var-o-918704496580.us-west2.run.app">
-  <img src="GridOuros1.png" alt="GridOuros App Preview" width="650" />
-</a>
+<p align="center">
+  <a href="https://gridouros-it-operational-technology-ot-volt-var-o-918704496580.us-west2.run.app">
+    <img src="assets/documents/GridOuros1.png" alt="GridOuros App Preview" width="650" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>⚡ <em><a href="https://gridouros-it-operational-technology-ot-volt-var-o-918704496580.us-west2.run.app">GridOuros - Live AI Cybersecurity Triage App</a></em> ⚡</sub><br />
+  <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
+</p>
 
 ---
 
@@ -409,8 +416,15 @@ GridOuros is an educational cybersecurity triage application (using synthetic te
 - **Certificate:** Google Cybersecurity Professional Certificate (Coursera)
 - **Verification Link:** [View Official Certificate](https://coursera.org/share/89c4b0c69753e65c04a57a35d41a0b75)
 
-<a href="https://coursera.org/share/89c4b0c69753e65c04a57a35d41a0b75">
-  <img src="GoogleCyberSecurityCert.png" alt="Google Cybersecurity Professional Certificate" width="600" />
-</a>
+<p align="center">
+  <a href="https://coursera.org/share/89c4b0c69753e65c04a57a35d41a0b75">
+    <img src="assets/documents/GoogleCyberSecurityCert.png" alt="Google Cybersecurity Professional Certificate" width="600" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>🎓 <em><a href="https://coursera.org/share/89c4b0c69753e65c04a57a35d41a0b75">Google Cybersecurity Professional Certificate - Official Verification</a></em> 🎓</sub><br />
+  <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
+</p>
 
 ---
