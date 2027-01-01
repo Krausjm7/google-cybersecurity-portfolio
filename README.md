@@ -13,6 +13,8 @@ Welcome to my Cybersecurity Portfolio! This repository documents my hands on pro
 6. [Vulnerability Assessment Report for eCommerce Business (Lab 6)](#6-vulnerability-assessment-report-for-ecommerce-business)
 7. [Incident Handler's Journal Report for Small Business Incident (Lab 7)](#7-incident-handlers-journal-report-for-small-business-incident)
 8. [Algorithm for Importing and Parsing a Text File in Python (Lab 8)](#8-creating-an-algorithm-for-importing-and-parsing-a-text-file-in-python)
+9. [Built AI Cybersecurity Application Project: GridOuros](#9-built-ai-cybersecurity-project-gridouros)
+10. [Google Cybersecurity Certification Completion](#10-google-cybersecurity-certification-completion)
 
 ---
 
@@ -383,5 +385,32 @@ Uses `with open(..., "r")` and `open(..., "w")` for safe file I/O, `.read()` to 
   <sub>📓 <em><a href="assets/documents/allow_list.txt">Lab 8 - Allow List of IP Addresses for Algorithm</a></em> 📓</sub><br />
   <sub><em>(Ctrl + click or scroll-click to open link in a new tab)</em></sub>
 </p>
+
+---
+
+## 9. Built AI Cybersecurity Project: GridOuros
+
+**Live App:** https://gridouros-it-operational-technology-ot-volt-var-o-918704496580.us-west2.run.app
+
+GridOuros is an educational cybersecurity triage application (using synthetic telemetry) that helps bridge the gap between Corporate IT and Operational Technology (OT) in electric distribution systems.
+
+- **Log Correlation & Scenarios:** Paste mixed IT and OT/SCADA logs or run 4 built-in synthetic scenarios — Authorized Maintenance (`LOW / BENIGN`), VVO Sensor Spoofing & High-Voltage Attack (`HIGH`), Jump Host Pivot & Undervoltage Attack (`CRITICAL`), and ADMS Lockout & Feeder Hostage (`CRITICAL`).
+- **Grid & Cyber Frameworks:** Maps attack paths across the Purdue Model, aligns findings to MITRE ATT&CK for ICS, incorporates ICC/ANSI/IEEE voltage and equipment standards, and renders an interactive one-line GridSys schematic and substation voltage plot.
+- **OT-Safe Response & Hardening:** Separates OT-safe containment steps (e.g., physical Local/Manual bypass first during lockouts) from unsafe actions, runs logs through a local PII/Secrets Redaction guardrail over HTTPS/TLS, and writes metadata-only JSON audit logs.
+
+<a href="https://gridouros-it-operational-technology-ot-volt-var-o-918704496580.us-west2.run.app">
+  <img src="GridOuros1.png" alt="GridOuros App Preview" width="650" />
+</a>
+
+---
+
+## 10. Google Cybersecurity Certification Completion
+
+- **Certificate:** Google Cybersecurity Professional Certificate (Coursera)
+- **Verification Link:** [View Official Certificate](https://coursera.org/share/89c4b0c69753e65c04a57a35d41a0b75)
+
+<a href="https://coursera.org/share/89c4b0c69753e65c04a57a35d41a0b75">
+  <img src="GoogleCyberSecurityCert.png" alt="Google Cybersecurity Professional Certificate" width="600" />
+</a>
 
 ---
